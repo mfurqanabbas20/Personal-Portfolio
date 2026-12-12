@@ -1,17 +1,19 @@
 import { useRef, useState } from 'react'
-import { LuChevronDown, LuLoaderCircle, LuMail, LuPhone, LuSend } from 'react-icons/lu'
 import { toast } from 'react-toastify'
-import { contactServices, profile, socials } from '../data/content'
-import { gsap, useGSAP, prefersReducedMotion, revealHeading } from '../lib/motion'
-import Magnetic from '../components/Magnetic'
-import { Roll, SectionHeader, SocialLinks } from '../components/ui'
+import logo from '../assets/logo-footer.png'
+import strands from '../assets/strands.webp'
+import { profile } from '../data/content'
+import { gsap, useGSAP, prefersReducedMotion, revealWords, revealFades } from '../lib/motion'
+import { Display, Tag } from '../components/ui'
 
-const empty = { fullname: '', email: '', subject: '', message: '' }
+const empty = { fullname: '', email: '', message: '' }
 const toastOptions = { position: 'bottom-left', autoClose: 2500, theme: 'dark' }
+// The API requires a subject; this design has no field for one
+const SUBJECT = 'Portfolio enquiry'
 
 const Field = ({ label, children }) => (
-  <label className="ct-field block">
-    <span className="label mb-2 block text-paper/80">{label}</span>
+  <label className="block">
+    <span className="mb-2 block text-sm font-semibold">{label}</span>
     {children}
   </label>
 )
@@ -25,7 +27,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!data.fullname || !data.email || !data.subject || !data.message) {
+    if (!data.fullname || !data.email || !data.message) {
       toast.error('Complete all fields', toastOptions)
       return
     }
@@ -35,7 +37,7 @@ const Contact = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, subject: SUBJECT }),
       })
       const result = await res.json()
       if (res.ok && result.success) {
@@ -53,133 +55,59 @@ const Contact = () => {
 
   useGSAP(
     () => {
-      revealHeading(root.current.querySelector('.sec-title'))
+      revealWords(root.current)
+      revealFades(root.current)
       if (prefersReducedMotion()) return
-
-      gsap.from('.ct-field', {
-        y: 30,
-        opacity: 0,
-        stagger: 0.07,
-        duration: 1.1,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '.ct-form', start: 'top 80%' },
-      })
-      gsap.from('.ct-info > *', {
-        y: 30,
-        opacity: 0,
-        stagger: 0.08,
-        duration: 1,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '.ct-info', start: 'top 85%' },
-      })
+      gsap.fromTo(
+        '.ct-bg',
+        { yPercent: -8 },
+        { yPercent: 8, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
+      )
+      gsap.from('.ct-form', { y: 80, duration: 1, scrollTrigger: { trigger: '.ct-panel', start: 'top 75%' } })
     },
     { scope: root },
   )
 
   return (
-    <section id="contact" ref={root} className="relative bg-ink pt-24 pb-24 text-paper md:pt-36 md:pb-36">
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <SectionHeader
-          tone="dark"
-          eyebrow="Contact"
-          title="Let's work together."
-          lead="Got a project in mind? Let's build something impactful together — whether it's your product, your website, or your next big idea. I usually reply within a day."
-        />
-
-        <div className="mt-16 grid gap-y-14 md:mt-24 md:grid-cols-12 md:gap-x-5">
-          <div className="ct-info flex flex-col gap-4 md:col-span-4 md:col-start-1">
-            <a
-              href={`mailto:${profile.email}`}
-              className="group flex items-center gap-4 rounded-2xl border border-paper/10 p-4 transition-colors hover:border-signal"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper/[0.06] text-signal">
-                <LuMail className="size-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="label block text-fog">Email</span>
-                <span className="block truncate text-lg">{profile.email}</span>
-              </span>
-            </a>
-            <a
-              href={profile.phoneHref}
-              className="group flex items-center gap-4 rounded-2xl border border-paper/10 p-4 transition-colors hover:border-signal"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper/[0.06] text-signal">
-                <LuPhone className="size-5" />
-              </span>
-              <span>
-                <span className="label block text-fog">Phone</span>
-                <span className="block text-lg">{profile.phone}</span>
-              </span>
-            </a>
-            <div className="pt-4">
-              <p className="label mb-3 text-fog">Find me online</p>
-              <SocialLinks items={socials} tone="dark" />
+    <section id="contact" ref={root} className="wrap py-16 md:py-20">
+      <div className="ct-panel relative overflow-hidden rounded-xl bg-[#3a0f18] px-4 py-14 text-white sm:px-10 md:py-[72px] lg:px-28">
+        <img src={strands} alt="" loading="lazy" className="ct-bg absolute inset-x-0 -top-[10%] h-[120%] w-full max-w-none object-cover" />
+        <div className="relative grid items-center gap-14 md:grid-cols-[minmax(0,365px)_1fr] md:gap-16 lg:gap-36">
+          <form onSubmit={handleSubmit} className="ct-form order-2 bg-white p-2.5 text-ink md:order-1">
+            <div className="relative grid h-32 place-items-center overflow-hidden">
+              <img src={strands} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover brightness-75" />
+              <img src={logo} alt={profile.name} loading="lazy" className="relative h-24 w-auto" />
             </div>
-          </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="ct-form flex flex-col gap-5 rounded-3xl border border-paper/10 bg-graphite p-5 md:col-span-7 md:col-start-6 md:p-8"
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="flex flex-col gap-5 p-4 pt-8 md:p-5 md:pt-8">
+              <h3 className="text-center text-xl font-semibold tracking-[-0.03em]">Reach Out to Me</h3>
               <Field label="Name">
-                <input value={data.fullname} onChange={handleChange} className="field" placeholder="John Doe" type="text" name="fullname" autoComplete="name" />
+                <input value={data.fullname} onChange={handleChange} className="field" placeholder="Jane Smith" type="text" name="fullname" autoComplete="name" />
               </Field>
               <Field label="Email">
-                <input value={data.email} onChange={handleChange} className="field" placeholder="john@company.com" type="email" name="email" autoComplete="email" />
+                <input value={data.email} onChange={handleChange} className="field" placeholder="jane@company.com" type="email" name="email" autoComplete="email" />
               </Field>
-            </div>
-
-            <Field label="Service needed">
-              <div className="relative">
-                <select
-                  value={data.subject}
-                  onChange={handleChange}
-                  name="subject"
-                  className={`field cursor-pointer appearance-none pr-10 ${data.subject === '' ? 'text-paper/35' : ''}`}
-                >
-                  <option value="" disabled>
-                    Select a service
-                  </option>
-                  {contactServices.map((service) => (
-                    <option key={service} value={service}>
-                      {service}
-                    </option>
-                  ))}
-                </select>
-                <LuChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-paper/50" />
-              </div>
-            </Field>
-
-            <Field label="Message">
-              <textarea
-                value={data.message}
-                onChange={handleChange}
-                className="field h-40 resize-none"
-                placeholder="What can I help you with..."
-                name="message"
-                data-lenis-prevent
-              />
-            </Field>
-
-            <div className="ct-field pt-2">
-              <Magnetic strength={0.25}>
-                <button
-                  type="submit"
-                  disabled={isSending}
-                  className="group flex items-center gap-2.5 rounded-full bg-signal py-3.5 pr-5 pl-6 text-[0.95rem] font-medium text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <Roll>{isSending ? 'Sending…' : 'Send message'}</Roll>
-                  {isSending ? (
-                    <LuLoaderCircle className="size-4 animate-spin" />
-                  ) : (
-                    <LuSend className="size-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  )}
-                </button>
-              </Magnetic>
+              <Field label="Message">
+                <textarea value={data.message} onChange={handleChange} className="field block h-[76px] resize-none" placeholder="Your message" name="message" data-lenis-prevent />
+              </Field>
+              <button type="submit" disabled={isSending} className="block-btn">
+                {isSending ? 'Sending…' : 'Send message'}
+              </button>
             </div>
           </form>
+
+          <div className="order-1 md:order-2">
+            <Tag className="mb-5">Start a project</Tag>
+            <Display title="Let's build together" className="max-w-[6.4em]" />
+            <div className="fade mt-12 md:mt-24">
+              <svg viewBox="0 0 24 24" className="size-7 text-signal" aria-hidden="true">
+                <path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12C11 16.500 7.500 13 0 12 7.500 11 11 7.500 12 0Z" />
+              </svg>
+              <h3 className="caps mt-5 text-lg">Results-driven solutions</h3>
+              <p className="mt-2.5 max-w-xs text-[0.95rem] leading-relaxed text-white/85">
+                Got a project in mind? Let's turn it into something impactful. I usually reply within a day.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

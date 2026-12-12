@@ -1,9 +1,15 @@
 // Single source of truth for every piece of copy on the site.
-import linkbridge from '../assets/linkbridge.png'
-import jpw from '../assets/jpw.png'
-import foodDelivery from '../assets/food-delivery.png'
-import fisar from '../assets/fisar.png'
-import makhdoomak from '../assets/makhdoomak-logo.png'
+import makhdoomak from '../assets/projects/makhdoomak.webp'
+import makhdoomakWide from '../assets/projects/makhdoomak-wide.webp'
+import fisar from '../assets/projects/fisar.webp'
+import fisarWide from '../assets/projects/fisar-wide.webp'
+import linkbridge from '../assets/projects/linkbridge.webp'
+import linkbridgeWide from '../assets/projects/linkbridge-wide.webp'
+import foodCard from '../assets/projects/food-card.webp'
+import food from '../assets/projects/food.webp'
+import foodMenu from '../assets/projects/food-menu.webp'
+import stack360Logo from '../assets/companies/stack360.svg'
+import kryptomindLogo from '../assets/companies/kryptomind.svg'
 
 import html from '../assets/skills/html.png'
 import css from '../assets/skills/css.png'
@@ -21,6 +27,7 @@ import pg from '../assets/skills/postgre.png'
 import nestjs from '../assets/skills/nestjs.svg'
 import express from '../assets/skills/express.png'
 import python from '../assets/skills/python.png'
+import django from '../assets/skills/django.svg'
 import sql from '../assets/skills/sql.png'
 import mongodb from '../assets/skills/mongodb.png'
 
@@ -38,8 +45,9 @@ export const profile = {
 }
 
 export const navLinks = [
+  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -51,17 +59,27 @@ export const socials = [
   { label: 'Facebook', href: 'https://www.facebook.com/malikmuhammadfurqan.abbas' },
 ]
 
+export const hero = { tagline: 'I build scalable web applications that are fast, simple and reliable' }
+
 export const about = {
-  statement:
-    "I'm Furqan — a full-stack software engineer passionate about crafting meaningful, scalable digital products.",
-  body:
-    'With a degree in Software Engineering and hands-on experience building production web applications, I specialize in robust digital solutions that solve real-world problems. I love turning ideas into reality through clean, efficient code and intuitive user experiences.',
+  title: 'My impact through',
+  muted: 'clean code',
+  lead: "Hi, I'm Furqan, a full-stack engineer passionate about crafting scalable digital products.",
 }
 
 export const stats = [
-  { end: 10, suffix: '+', label: 'Completed Projects' },
-  { end: 15, suffix: '+', label: 'Technologies Used' },
-  { end: 2, suffix: '+', label: 'Companies Worked With' },
+  {
+    end: 10,
+    suffix: '+',
+    label: 'Projects completed',
+    text: 'Shipped across SaaS platforms, marketplaces, e-commerce stores and AI products.',
+  },
+  {
+    end: 15,
+    suffix: '+',
+    label: 'Technologies used',
+    text: 'From React and Next.js on the front to NestJS, PostgreSQL and AWS behind it.',
+  },
 ]
 
 export const skills = [
@@ -77,6 +95,7 @@ export const skills = [
   { name: 'NestJS', icon: nestjs },
   { name: 'MongoDB', icon: mongodb },
   { name: 'Python', icon: python },
+  { name: 'Django', icon: django },
   { name: 'Java', icon: java },
   { name: 'SQL Server', icon: sql },
   { name: 'PostgreSQL', icon: pg },
@@ -85,51 +104,84 @@ export const skills = [
   { name: 'Docker', icon: docker },
 ]
 
+// slides: 'image' shows a project in a browser window, 'art' names a drawing in components/ServiceArt.jsx
 export const services = [
   {
     title: 'Frontend development',
-    points: [
-      'Responsive, pixel-perfect interfaces with React.js and Next.js',
-      'Tailwind CSS design systems and reusable components',
-      'Mobile-first layouts that work on every screen',
-      'Micro-interactions and smooth page transitions',
+    text: 'Responsive, pixel-perfect interfaces that work on every screen.',
+    tags: ['React & Next.js', 'Tailwind CSS Systems', 'Reusable Components', 'Mobile-first Layouts', 'Micro-interactions'],
+    slides: [
+      { image: linkbridgeWide, url: 'linkbridgeweb.vercel.app' },
+      { art: 'responsive' },
+      { image: foodMenu, url: 'food-delivery-shop' },
     ],
   },
   {
-    title: 'Backend & API development',
-    points: [
-      'Secure, scalable REST APIs with Node.js and Express',
-      'Authentication, authorization and session management',
-      'Clean business logic and modular architecture',
-      'Third-party integrations — payments, email, AI services',
-    ],
+    title: 'Backend & API',
+    text: 'Secure, scalable REST APIs with clean, modular business logic.',
+    tags: ['Node.js & Express', 'NestJS Services', 'Authentication', 'Payments & Email', 'AI Integrations'],
+    slides: [{ art: 'request' }, { art: 'services' }, { art: 'endpoint' }],
   },
   {
-    title: 'Full-stack web apps',
-    points: [
-      'End-to-end MERN stack applications',
-      'From database schema to production deployment',
-      'SaaS and multi-tenant application experience',
-      'Real-time features, dashboards and admin panels',
-    ],
+    title: 'Full-stack apps',
+    text: 'End-to-end products, from database schema to production deployment.',
+    tags: ['MERN Applications', 'Multi-tenant SaaS', 'Real-time Features', 'Dashboards', 'Admin Panels'],
+    slides: [{ art: 'layers' }, { image: food, url: 'food-delivery-shop' }, { image: fisarWide, url: 'fisar.co.uk' }],
   },
   {
-    title: 'Databases, cloud & DevOps',
-    points: [
-      'Schema design across MongoDB, PostgreSQL, SQL Server and MySQL',
-      'Query optimization, data integrity and performance',
-      'Docker containerization and reproducible builds',
-      'Git-based collaboration and CI/CD workflows',
-    ],
+    title: 'Databases & DevOps',
+    text: 'Well-modelled data, reproducible builds and calm deployments.',
+    tags: ['Schema Design', 'Query Optimization', 'Docker Builds', 'CI/CD Workflows', 'AWS'],
+    slides: [{ art: 'schema' }, { art: 'pipeline' }, { art: 'containers' }],
   },
 ]
 
-export const servicesLead =
-  'As a full-stack engineer, I turn ideas into fast, reliable products — from the first wireframe to the deployed application.'
+export const process = [
+  { title: 'Discovery', text: 'Understanding your users, goals and constraints before any code is written.' },
+  { title: 'Architecture', text: 'Planning the data model, APIs and structure for a strong foundation.' },
+  { title: 'Development', text: 'Building in clean, reviewable steps with working previews along the way.' },
+  { title: 'Launch', text: 'Testing, deploying and refining the product based on real feedback.' },
+]
+
+export const why = {
+  experience: { end: 1, suffix: '+', label: 'Years experience', text: 'Building production software professionally since June 2025.' },
+  companies: { end: 2, suffix: '+', label: 'Companies', text: 'Working in product teams on SaaS and multi-tenant applications.' },
+  techLabel: '15+ technologies in the toolkit',
+  techIcons: [react, node, mongodb, docker],
+  quote: 'I love turning ideas into reality through clean, efficient code and intuitive user experiences.',
+  fast: { label: 'Fast & reliable', text: 'Clear communication throughout. I usually reply within a day.' },
+}
+
+// TODO: if you want public prices, replace `price` (e.g. '$500') for each option.
+export const engagement = {
+  'Project based': {
+    name: 'Complete web application',
+    price: "Let's talk",
+    unit: '/Project',
+    rows: [
+      ['Timeline', 'Agreed upfront'],
+      ['Scope', 'Fixed'],
+      ['Handover', 'Git repository'],
+    ],
+    features: ['Frontend and backend', 'Database design', 'API integrations', 'Responsive UI', 'Deployment', 'Documentation'],
+  },
+  Monthly: {
+    name: 'Ongoing development',
+    price: "Let's talk",
+    unit: '/Month',
+    rows: [
+      ['Timeline', 'Rolling'],
+      ['Scope', 'Flexible'],
+      ['Handover', 'Git repository'],
+    ],
+    features: ['Feature development', 'Bug fixes', 'Performance tuning', 'Code reviews', 'DevOps support', 'Regular updates'],
+  },
+}
 
 export const experience = [
   {
     name: 'Stack360',
+    logo: stack360Logo,
     role: 'Associate Software Engineer',
     date: 'July 2025 — Present',
     description: [
@@ -140,7 +192,8 @@ export const experience = [
     ],
   },
   {
-    name: 'KryptoMind',
+    name: 'Kryptomind',
+    logo: kryptomindLogo,
     role: 'Frontend Developer Intern',
     date: 'Jun 2025 — July 2025',
     description: [
@@ -151,16 +204,13 @@ export const experience = [
   },
 ]
 
-export const experienceLead = 'The teams and products that shaped how I build software today.'
-
 export const projects = [
   {
     title: 'Makhdoomak',
+    tag: '/Mobile',
     category: 'Mobile · Marketplace',
     image: makhdoomak,
-    imageFit: 'contain',
-    // Source logo is 439px wide, so cap it there to stay crisp
-    logoClass: 'h-auto w-[55%] max-w-[439px]',
+    wide: makhdoomakWide,
     description:
       'A bilingual (English/Arabic) on-demand home services marketplace for the Saudi market, connecting customers with service providers through native mobile apps and an admin panel.',
     highlights: [
@@ -170,13 +220,14 @@ export const projects = [
       'NestJS + PostgreSQL API with role-based access and private S3 storage via signed URLs',
     ],
     stack: ['React Native', 'Expo', 'TypeScript', 'NestJS', 'PostgreSQL', 'AWS S3', 'Moyasar'],
-    live: '', // TODO: add the live URL
+    live: 'https://www.makhdoomak.com',
   },
   {
     image: fisar,
-    imageFit: 'contain',
+    wide: fisarWide,
     category: 'SaaS · Microservices',
     title: 'FiSAR',
+    tag: '/SaaS',
     description:
       'A multi-tenant, microservice-based SaaS platform that helps organisations, including schools and corporates, handle GDPR Subject Access Requests end to end: it gathers a person’s data from connected systems, redacts it with AI and delivers a compliant response.',
     highlights: [
@@ -185,45 +236,29 @@ export const projects = [
       'Google Workspace connector, per-responsibility Celery queues and presigned S3 uploads',
       'Next.js 15 SAR workflows with direct-to-S3 uploads and SSE-streamed downloads',
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'Celery', 'AWS S3'],
-    live: '', // TODO: add the live URL
+    stack: ['Next.js', 'Django', 'React', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'Celery', 'AWS S3'],
+    live: 'https://www.fisar.co.uk',
   },
   {
     image: linkbridge,
+    wide: linkbridgeWide,
     category: 'AI · MERN Stack',
     title: 'LinkBridge',
+    tag: '/AI',
     description:
       'An AI-powered platform connecting students with industry professionals. Teachers track final year project progress, with AI-driven FYP idea suggestions, an NLP-based peer review system, resource sharing and real-time communication.',
     stack: ['MongoDB', 'Express', 'React', 'Node', 'AI / NLP'],
     live: 'https://linkbridgeweb.vercel.app',
   },
   {
-    image: jpw,
-    category: 'E-commerce · Stripe',
-    title: 'JPW',
-    description:
-      'A UK-based pressure washer store built with the MERN stack. Customers browse and buy products online with secure Stripe payment integration.',
-    stack: ['MongoDB', 'Express', 'React', 'Node', 'Stripe'],
-    github: 'https://github.com/mfurqanabbas20/JPW',
-  },
-  {
-    image: foodDelivery,
+    image: foodCard,
+    wide: food,
     category: 'MERN Stack',
     title: 'Food Delivery Shop',
+    tag: '/MERN',
     description:
       'An online food store where customers browse by category, place orders and pay securely at checkout. Admins manage products and update order tracking status.',
     stack: ['MongoDB', 'Express', 'React', 'Node'],
     github: 'https://github.com/mfurqanabbas20/Food-App',
   },
-]
-
-export const projectsLead =
-  'These selected projects reflect my passion for blending clean architecture with real-world impact — from AI platforms to e-commerce stores.'
-
-export const contactServices = [
-  'Full-stack web application',
-  'Frontend development',
-  'Backend & API development',
-  'Database design',
-  'Something else',
 ]

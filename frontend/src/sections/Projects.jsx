@@ -1,239 +1,180 @@
-import { useRef } from 'react'
-import { FaGithub } from 'react-icons/fa6'
-import { LuArrowUpRight, LuCheck } from 'react-icons/lu'
-import { profile, projects, projectsLead } from '../data/content'
-import { gsap, useGSAP, revealHeading } from '../lib/motion'
-import Magnetic from '../components/Magnetic'
-import { Roll, SectionHeader } from '../components/ui'
+import { useEffect, useRef, useState } from 'react'
+import { LuArrowUpRight, LuPlus, LuX } from 'react-icons/lu'
+import { profile, projects } from '../data/content'
+import { gsap, useGSAP, getLenis, prefersReducedMotion, revealWords } from '../lib/motion'
+import { BarButton, Burst, Display, Tag } from '../components/ui'
+import Cover from '../components/Cover'
 
-// Media area: screenshot, or a logo centred on white
-const Cover = ({ project }) => {
-  if (project.imageFit === 'contain')
-    return (
-      <div className="pj-img absolute inset-y-0 -left-[8%] flex h-full w-[116%] items-center justify-center bg-white">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className={`object-contain ${project.logoClass || 'h-1/2 w-auto max-w-[60%]'}`}
-        />
+// Two cards with air between them, then a pair that fills the row at equal height
+const layout = [
+  { title: 'Makhdoomak', className: 'md:w-[38%]', ratio: 'aspect-[7/8]' },
+  { title: 'FiSAR', className: 'md:w-[27.5%]', ratio: 'aspect-[7/8]' },
+  { title: 'LinkBridge', className: 'md:w-[36%]', ratio: 'aspect-[7/8] md:aspect-auto md:h-[clamp(290px,38vw,470px)]' },
+  { title: 'Food Delivery Shop', className: 'md:w-[61%]', ratio: 'aspect-[3/2] md:aspect-auto md:h-[clamp(290px,38vw,470px)]' },
+].map((slot) => ({ ...slot, project: projects.find((p) => p.title === slot.title) }))
+
+const Details = ({ project, onClose }) => {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const dialog = ref.current
+    const lenis = getLenis()
+    dialog.showModal()
+    lenis?.stop()
+    return () => {
+      dialog.close()
+      lenis?.start()
+    }
+  }, [])
+
+  return (
+    <dialog
+      ref={ref}
+      onCancel={(e) => {
+        e.preventDefault()
+        onClose()
+      }}
+      onClick={(e) => e.target === ref.current && onClose()}
+      aria-labelledby="project-title"
+      data-lenis-prevent
+      className="project-dialog max-h-[90svh] w-[min(900px,calc(100vw-32px))] max-w-none overflow-y-auto bg-white p-3 text-ink"
+    >
+      <div className="relative h-52 overflow-hidden md:h-80">
+        <img src={project.wide} alt="" className="h-full w-full object-cover object-top" />
+        <button
+          onClick={onClose}
+          aria-label="Close project"
+          className="absolute top-3 right-3 grid size-11 place-items-center bg-ink text-white transition-colors hover:bg-signal"
+        >
+          <LuX className="size-5" />
+        </button>
       </div>
-    )
-  return (
-    <img
-      src={project.image}
-      alt={project.title}
-      loading="lazy"
-      className="pj-img absolute inset-y-0 -left-[8%] h-full w-[116%] max-w-none object-cover"
-    />
-  )
-}
-
-const ProjectCard = ({ project }) => {
-  const primary = project.live || project.github
-  const Media = primary ? 'a' : 'div'
-  const mediaProps = primary
-    ? { href: primary, target: '_blank', rel: 'noreferrer', 'aria-label': `Open ${project.title}` }
-    : {}
-
-  return (
-    <article className="pj-card group w-full shrink-0 rounded-3xl border border-white/70 bg-white/60 p-2.5 shadow-[0_40px_80px_-40px_rgba(14,14,14,0.3)] backdrop-blur-xl md:p-3 lg:w-[min(58vw,92svh)] xl:w-[min(50vw,92svh)]">
-      <Media {...mediaProps} className="relative block aspect-[16/9] overflow-hidden rounded-2xl bg-bone">
-        <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.04]">
-          <Cover project={project} />
-        </div>
-      </Media>
-
-      <div className="grid gap-4 px-2 pt-5 pb-3 md:grid-cols-12 md:px-3">
-        <div className="md:col-span-5">
-          <p className="label text-stone">{project.category}</p>
-          <h3 className="mt-1.5 text-[clamp(1.75rem,2.4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-            {project.title}
-          </h3>
-        </div>
-        <div className="flex flex-col gap-4 md:col-span-7">
-          <p className="text-[0.95rem] leading-relaxed text-ink/75">{project.description}</p>
-          {project.highlights && (
-            <ul className="flex flex-col gap-2 text-sm leading-snug text-ink/70 lg:[@media(max-height:900px)]:hidden">
-              {project.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2.5">
-                  <LuCheck className="mt-0.5 size-4 shrink-0 text-signal" strokeWidth={2.5} />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className="flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <li key={tech} className="rounded-md bg-ink/[0.06] px-2 py-1 text-xs font-medium text-ink/70">
-                {tech}
+      <div className="p-4 md:p-8">
+        <Tag>{project.category}</Tag>
+        <h3 id="project-title" className="mt-4 text-4xl leading-none font-semibold tracking-[-0.05em] uppercase md:text-5xl">
+          {project.title}
+        </h3>
+        <p className="mt-5 max-w-2xl leading-relaxed text-stone">{project.description}</p>
+        {project.highlights && (
+          <ul className="mt-6 flex flex-col gap-3 text-[0.95rem]">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex gap-3">
+                <LuArrowUpRight className="mt-1 size-4 shrink-0 text-signal" />
+                {h}
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-medium">
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full bg-ink py-2 pr-3 pl-4 text-paper transition-colors hover:bg-signal hover:text-ink"
-              >
-                <Roll>Live site</Roll>
-                <LuArrowUpRight className="size-4" />
-              </a>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-ink/15 py-2 pr-4 pl-3 transition-colors hover:border-ink"
-              >
-                <FaGithub className="size-4" />
-                <Roll>Source code</Roll>
-              </a>
-            )}
-          </div>
+        )}
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {project.stack.map((t) => (
+            <li key={t} className="bg-chip px-2 py-1.5 text-[0.8rem] font-medium">
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          {project.live && (
+            <BarButton href={project.live} target="_blank" rel="noreferrer">
+              Live site
+            </BarButton>
+          )}
+          {project.github && (
+            <BarButton href={project.github} target="_blank" rel="noreferrer">
+              Source code
+            </BarButton>
+          )}
         </div>
       </div>
-    </article>
+    </dialog>
   )
 }
 
 const Projects = () => {
   const root = useRef(null)
+  const cursor = useRef(null)
+  const [selected, setSelected] = useState(null)
 
   useGSAP(
     () => {
-      revealHeading(root.current.querySelector('.sec-title'))
+      revealWords(root.current)
+      if (prefersReducedMotion()) return
 
-      const mm = gsap.matchMedia()
-
-      // Background glows: slow ambient drift, plus a scroll-linked sweep
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray('.pj-glow').forEach((glow, i) => {
-          gsap.to(glow, {
-            xPercent: gsap.utils.random(-25, 25),
-            yPercent: gsap.utils.random(-20, 20),
-            scale: gsap.utils.random(0.85, 1.2),
-            duration: 9 + i * 2,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-          })
-        })
-        gsap.to('.pj-glows', {
-          xPercent: -18,
-          rotate: 12,
+      gsap.utils.toArray('.pj-card').forEach((card) => {
+        gsap.from(card, {
+          scale: 0.78,
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 35%', scrub: 0.4 },
         })
       })
 
-      // Desktop: pin the rail and translate it horizontally while scrolling vertically
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        const track = root.current.querySelector('.pj-track')
-        const distance = () => track.scrollWidth - window.innerWidth
-
-        const slide = gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.pj-pin',
-            start: 'top top',
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        gsap.to('.pj-progress', {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: '.pj-pin', start: 'top top', end: () => `+=${distance()}`, scrub: true },
-        })
-
-        gsap.utils.toArray('.pj-card').forEach((card) => {
-          gsap.fromTo(
-            card.querySelector('.pj-img'),
-            { xPercent: 6 },
-            {
-              xPercent: -6,
-              ease: 'none',
-              scrollTrigger: { trigger: card, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
-            },
-          )
-        })
-      })
-
-      // Mobile / tablet: simple rise-in per card
-      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray('.pj-card, .pj-end').forEach((card) => {
-          gsap.from(card, {
-            y: 60,
-            opacity: 0,
-            duration: 1.2,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: card, start: 'top 85%' },
-          })
-        })
-      })
+      // Round "+" that trails the pointer over project images
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      gsap.set(cursor.current, { scale: 0 })
+      const x = gsap.quickTo(cursor.current, 'x', { duration: 0.35 })
+      const y = gsap.quickTo(cursor.current, 'y', { duration: 0.35 })
+      let shown = false
+      const show = (on) => {
+        if (on === shown) return
+        shown = on
+        gsap.to(cursor.current, { scale: on ? 1 : 0, duration: 0.3 })
+      }
+      const move = (e) => {
+        x(e.clientX)
+        y(e.clientY)
+        show(Boolean(e.target.closest('.pj-card')))
+      }
+      const hide = () => show(false)
+      const el = root.current
+      el.addEventListener('pointermove', move)
+      el.addEventListener('pointerleave', hide)
+      return () => {
+        el.removeEventListener('pointermove', move)
+        el.removeEventListener('pointerleave', hide)
+      }
     },
     { scope: root },
   )
 
   return (
-    <section id="projects" ref={root} className="relative bg-paper pt-24 text-ink md:pt-36">
-      {/* Ambient backdrop: blurred colour glows over a faint dot grid. Sticky so it
-          stays in view for the whole section, including the pinned rail. */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          <div className="pj-glows absolute inset-[-10%]">
-            <div className="pj-glow absolute top-[8%] left-[6%] aspect-square w-[42vw] rounded-full bg-signal/30 blur-[110px]" />
-            <div className="pj-glow absolute top-[40%] right-[4%] aspect-square w-[38vw] rounded-full bg-[#ffc9a3]/60 blur-[110px]" />
-            <div className="pj-glow absolute bottom-[4%] left-[30%] aspect-square w-[34vw] rounded-full bg-[#c9dbff]/60 blur-[110px]" />
-          </div>
-          <div className="absolute inset-0 [background-image:radial-gradient(rgb(14_14_14/0.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
-        </div>
+    <section id="projects" ref={root} className="wrap py-20 md:py-28">
+      <Tag className="mb-4">Portfolio</Tag>
+      <Display title="My" muted="projects." className="max-w-[5em]" />
+
+      <div className="mt-14 flex flex-col gap-14 md:flex-row md:flex-wrap md:items-start md:justify-between md:gap-x-4 md:gap-y-24">
+        {layout.map(({ project, className, ratio }) => (
+          <button
+            key={project.title}
+            onClick={() => setSelected(project)}
+            className={`pj-card group block w-full bg-white p-2.5 text-left md:p-3.5 ${className}`}
+            aria-label={`View ${project.title} details`}
+          >
+            <span className={`block overflow-hidden ${ratio}`}>
+              <Cover project={project} />
+            </span>
+            <span className="mt-3 flex items-center justify-between gap-3 bg-chip px-2.5 py-2 text-[0.95rem] font-medium tracking-[-0.03em] text-stone">
+              <span className="caps flex items-center gap-2 transition-colors group-hover:text-[#c73b00]">
+                <Burst className="size-3.5 text-signal" />
+                {project.title}
+              </span>
+              {project.tag}
+            </span>
+          </button>
+        ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-10">
-        <SectionHeader eyebrow="Selected work" title="Featured projects" lead={projectsLead} />
+      <div className="mt-16 flex">
+        <BarButton href={`https://github.com/${profile.githubUser}`} target="_blank" rel="noreferrer">
+          All projects
+        </BarButton>
       </div>
 
-      <div className="pj-pin relative z-10 overflow-hidden py-16 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
-        <div className="pj-track flex flex-col gap-12 px-5 md:px-10 lg:w-max lg:flex-row lg:items-center lg:gap-[4vw] lg:pr-[10vw] min-[1680px]:pl-[calc((100vw-1600px)/2+2.5rem)]">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-
-          <div className="pj-end flex shrink-0 flex-col items-start justify-center gap-5 lg:w-[24vw]">
-            <h3 className="text-[clamp(1.75rem,2.4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-              More on GitHub
-            </h3>
-            <p className="max-w-xs leading-relaxed text-ink/70">
-              Explore more of my work and source code on my GitHub profile.
-            </p>
-            <Magnetic>
-              <a
-                href={`https://github.com/${profile.githubUser}`}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-2.5 rounded-full bg-ink py-3.5 pr-5 pl-5 text-[0.95rem] font-medium text-paper transition-colors hover:bg-signal hover:text-ink"
-              >
-                <FaGithub className="size-4" />
-                <Roll>Browse all projects</Roll>
-                <LuArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-
-        <div className="mx-5 mt-8 hidden h-px bg-ink/15 md:mx-10 lg:block">
-          <div className="pj-progress h-full origin-left scale-x-0 bg-signal" />
-        </div>
+      <div ref={cursor} className="pointer-events-none fixed top-0 left-0 z-30 hidden [@media(hover:hover)]:block" aria-hidden="true">
+        <span className="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/40 text-white backdrop-blur-sm">
+          <LuPlus className="size-5" />
+        </span>
       </div>
+
+      {selected && <Details project={selected} onClose={() => setSelected(null)} />}
     </section>
   )
 }

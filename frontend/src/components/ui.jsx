@@ -1,22 +1,49 @@
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaUpwork } from 'react-icons/fa6'
+import { LuArrowUpRight } from 'react-icons/lu'
 
-// Text that rolls up to a duplicate of itself on hover (see .roll in index.css)
-export const Roll = ({ children }) => (
-  <span className="roll">
-    <span>{children}</span>
-    <span aria-hidden="true">{children}</span>
-  </span>
+// Eight-ray burst used as the bullet mark throughout
+export const Burst = ({ className = 'size-3 text-signal', width = 1.6 }) => (
+  <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth={width} aria-hidden="true">
+    {Array.from({ length: 8 }, (_, i) => (
+      <path key={i} d="M12 9V1" transform={`rotate(${i * 45} 12 12)`} />
+    ))}
+  </svg>
 )
 
-const socialIcons = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedinIn,
-  Upwork: FaUpwork,
-  Facebook: FaFacebookF,
-}
+export const Tag = ({ children, className = '' }) => (
+  <p className={`caps inline-flex items-center gap-1.5 bg-chip px-2 py-1 text-xs text-ink ${className}`}>
+    <Burst />
+    {children}
+  </p>
+)
 
-// Round icon buttons for social profiles
-export const SocialLinks = ({ items, className = '', tone = 'light' }) => (
+const words = (text, className) =>
+  text?.split(' ').map((word, i) => (
+    <span key={`${word}-${i}`}>
+      <span className={`w ${className}`}>{word}</span>{' '}
+    </span>
+  ))
+
+// Two-tone section heading; every word is animated separately (see revealWords)
+export const Display = ({ title, muted, className = '' }) => (
+  <h2 className={`display ${className}`}>
+    {words(title, '')}
+    {words(muted, 'text-stone')}
+  </h2>
+)
+
+export const BarButton = ({ children, className = '', ...props }) => (
+  <a className={`bar-btn ${className}`} {...props}>
+    <span>{children}</span>
+    <span className="box">
+      <LuArrowUpRight className="size-4" />
+    </span>
+  </a>
+)
+
+const socialIcons = { GitHub: FaGithub, LinkedIn: FaLinkedinIn, Upwork: FaUpwork, Facebook: FaFacebookF }
+
+export const SocialLinks = ({ items, className = '' }) => (
   <ul className={`flex items-center gap-2 ${className}`}>
     {items.map((s) => {
       const Icon = socialIcons[s.label]
@@ -27,12 +54,7 @@ export const SocialLinks = ({ items, className = '', tone = 'light' }) => (
             target="_blank"
             rel="noreferrer"
             aria-label={s.label}
-            title={s.label}
-            className={`flex size-10 items-center justify-center rounded-full border transition-colors duration-300 ${
-              tone === 'dark'
-                ? 'border-paper/15 text-paper hover:border-signal hover:bg-signal hover:text-ink'
-                : 'border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-paper'
-            }`}
+            className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-signal"
           >
             <Icon className="size-4" />
           </a>
@@ -40,21 +62,4 @@ export const SocialLinks = ({ items, className = '', tone = 'light' }) => (
       )
     })}
   </ul>
-)
-
-// One heading treatment for every section: small eyebrow, h2, optional lead.
-export const SectionHeader = ({ eyebrow, title, lead, tone = 'light', className = '' }) => (
-  <div className={`grid gap-y-6 md:grid-cols-12 md:gap-x-5 ${className}`}>
-    <p className={`label md:col-span-3 md:pt-3 ${tone === 'dark' ? 'text-fog' : 'text-stone'}`}>{eyebrow}</p>
-    <div className="md:col-span-9">
-      <h2 className="sec-title max-w-[18ch] text-[clamp(2.5rem,5.6vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-        {title}
-      </h2>
-      {lead && (
-        <p className={`mt-6 max-w-xl text-lg leading-relaxed ${tone === 'dark' ? 'text-paper/70' : 'text-ink/70'}`}>
-          {lead}
-        </p>
-      )}
-    </div>
-  </div>
 )

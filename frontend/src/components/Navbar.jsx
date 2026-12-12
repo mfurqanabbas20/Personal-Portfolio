@@ -1,167 +1,155 @@
 import { useEffect, useRef, useState } from 'react'
-import cv from '../assets/CV_Furqan.pdf'
-import logo from '../assets/logo-nav.png'
-import { navLinks, socials } from '../data/content'
+import { LuPlus } from 'react-icons/lu'
+import logo from '../assets/logo-footer.png'
+import { navLinks, profile, socials } from '../data/content'
 import { gsap, ScrollTrigger, useGSAP, getLenis, scrollToTarget, prefersReducedMotion } from '../lib/motion'
-import { LuDownload, LuMenu, LuX } from 'react-icons/lu'
-import { Roll, SocialLinks } from './ui'
+import { SocialLinks } from './ui'
 
-const go = (e, href, after) => {
-  e.preventDefault()
-  after?.()
-  // The open menu stops Lenis (html gets overflow: clip), so resume before scrolling
-  getLenis()?.start()
-  scrollToTarget(href)
-}
-
-const Navbar = ({ ready }) => {
-  const header = useRef(null)
+const Navbar = () => {
+  const root = useRef(null)
+  const bar = useRef(null)
   const menu = useRef(null)
+  const toggle = useRef(null)
   const menuTl = useRef(null)
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [solid, setSolid] = useState(false)
 
-  // Intro + hide-on-scroll-down / show-on-scroll-up
   useGSAP(
     () => {
-      if (!ready) return
-      if (!prefersReducedMotion())
-        gsap.from('.nav-item', { yPercent: 120, opacity: 0, stagger: 0.06, duration: 1.2, ease: 'expo.out', delay: 0.5 })
+      if (!prefersReducedMotion()) gsap.from('.nav-item', { opacity: 0, y: -16, stagger: 0.05, duration: 0.7, delay: 1.1 })
 
-      const show = gsap
-        .from(header.current, { yPercent: -110, paused: true, duration: 0.5, ease: 'power3.out' })
-        .progress(1)
+      // Slides away on the way down, returns on an orange bar on the way up
+      const show = gsap.from(bar.current, { yPercent: -101, paused: true, duration: 0.45 }).progress(1)
       ScrollTrigger.create({
-        start: 'top top',
+        start: 0,
         end: 'max',
         onUpdate: (self) => {
-          setScrolled(self.scroll() > 40)
-          if (self.scroll() < 120 || self.direction === -1) show.play()
+          const atTop = self.scroll() < 80
+          if (atTop || self.direction === -1) show.play()
           else show.reverse()
+          setSolid(!atTop)
         },
       })
-    },
-    { dependencies: [ready], scope: header },
-  )
 
-  // Mobile overlay timeline, built once and played/reversed
-  useGSAP(
-    () => {
       menuTl.current = gsap
         .timeline({ paused: true })
-        .set(menu.current, { display: 'flex' })
-        .fromTo(
-          menu.current,
-          { clipPath: 'inset(0% 0% 100% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut' },
-        )
-        .from('.menu-link', { yPercent: 110, stagger: 0.06, duration: 0.9, ease: 'expo.out' }, '-=0.35')
-        .from('.menu-foot', { opacity: 0, y: 20, duration: 0.6 }, '-=0.6')
+        .fromTo(menu.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'none' })
+        .from('.menu-link', { x: -24, opacity: 0, filter: 'blur(10px)', stagger: 0.05, duration: 0.5 }, 0.08)
+        .from('.menu-plus', { rotate: -90, opacity: 0, stagger: 0.05, duration: 0.5 }, 0.12)
+        .from('.menu-info > *', { y: 14, opacity: 0, stagger: 0.05, duration: 0.5 }, 0.15)
     },
-    { scope: menu },
+    { scope: root },
   )
 
   // Only react to real toggles (StrictMode re-runs effects on mount)
-  const prevOpen = useRef(open)
+  const wasOpen = useRef(open)
   useEffect(() => {
-    if (prevOpen.current === open) return
-    prevOpen.current = open
-    const lenis = getLenis()
-    if (open) {
-      lenis?.stop()
-      menuTl.current?.timeScale(1).play()
-    } else {
-      lenis?.start()
-      menuTl.current?.timeScale(1.6).reverse()
+    if (wasOpen.current !== open) {
+      wasOpen.current = open
+      const lenis = getLenis()
+      if (open) lenis?.stop()
+      else lenis?.start()
+      if (open) menuTl.current?.timeScale(1).play()
+      else menuTl.current?.timeScale(2).reverse()
     }
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  const go = (e, href) => {
+    e.preventDefault()
+    setOpen(false)
+    // The open menu pauses Lenis, so resume before scrolling
+    getLenis()?.start()
+    scrollToTarget(href)
+  }
+
   return (
-    <>
+    <div ref={root}>
       <header
-        ref={header}
-        className={`fixed inset-x-0 top-0 z-[70] border-b transition-colors duration-500 ${
-          open
-            ? 'border-transparent bg-transparent text-paper'
-            : scrolled
-              ? 'border-ink/10 bg-paper/80 text-ink backdrop-blur-md'
-              : 'border-transparent bg-transparent text-ink'
+        ref={bar}
+        className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${
+          open ? 'bg-ink' : solid ? 'bg-signal' : 'bg-transparent'
         }`}
       >
-        <nav className="mx-auto grid h-16 max-w-[1600px] grid-cols-2 items-center px-5 md:h-20 md:grid-cols-12 md:px-10">
-          <div className="overflow-hidden md:col-span-3">
+        <nav className="wrap flex h-[72px] items-center justify-between" aria-label="Main">
+          <a href="#home" onClick={(e) => go(e, '#home')} className="nav-item shrink-0">
+            <img src={logo} alt={`${profile.name}, home`} width="462" height="425" className="h-14 w-auto" />
+          </a>
+          {navLinks.map((link) => (
             <a
-              href="#home"
-              onClick={(e) => go(e, '#home', () => setOpen(false))}
-              className="nav-item block"
-              aria-label="Furqan Abbas, home"
+              key={link.href}
+              href={link.href}
+              onClick={(e) => go(e, link.href)}
+              className={`nav-item hidden text-[0.95rem] font-medium tracking-[-0.02em] underline-offset-4 hover:underline md:block ${open ? 'md:invisible' : ''}`}
             >
-              <img src={logo} alt="Furqan Abbas" className="h-11 w-auto md:h-14" />
+              {link.label}
             </a>
-          </div>
-
-          <ul className="hidden items-center gap-7 overflow-hidden text-[0.95rem] md:col-span-9 md:flex md:justify-end">
-            {navLinks.map((link) => (
-              <li key={link.href} className="nav-item">
-                <a href={link.href} onClick={(e) => go(e, link.href)}>
-                  <Roll>{link.label}</Roll>
-                </a>
-              </li>
+          ))}
+          <button
+            ref={toggle}
+            onClick={() => setOpen((v) => !v)}
+            className="nav-item relative h-11 w-11"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="site-menu"
+          >
+            {[-4, 4].map((y, i) => (
+              <span
+                key={y}
+                className="absolute top-1/2 left-0 h-0.5 w-full bg-current transition-transform duration-400"
+                style={{ transform: open ? `rotate(${i ? -45 : 45}deg) scaleX(0.75)` : `translateY(${y}px)` }}
+              />
             ))}
-            <li className="nav-item">
-              <a
-                href={cv}
-                download
-                className="group flex items-center gap-2 rounded-full bg-ink py-2.5 pr-4 pl-5 text-paper transition-colors hover:bg-signal hover:text-ink"
-              >
-                <Roll>Resume</Roll>
-                <LuDownload className="size-4 transition-transform duration-500 group-hover:translate-y-0.5" />
-              </a>
-            </li>
-          </ul>
-
-          <div className="flex justify-end overflow-hidden md:hidden">
-            <button
-              onClick={() => setOpen((v) => !v)}
-              className={`nav-item flex size-11 items-center justify-center rounded-full border transition-colors ${
-                open ? 'border-paper/20' : 'border-ink/15'
-              }`}
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-            >
-              {open ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
-            </button>
-          </div>
+          </button>
         </nav>
       </header>
 
-      {/* Mobile menu overlay */}
       <div
+        id="site-menu"
         ref={menu}
-        className="fixed inset-0 z-[60] hidden flex-col justify-between bg-ink px-5 pt-28 pb-8 text-paper md:hidden"
+        className="invisible fixed inset-0 z-40 overflow-y-auto bg-ink/95 pt-[72px] text-white opacity-0"
+        data-lenis-prevent
       >
-        <ul className="flex flex-col">
-          {navLinks.map((link) => (
-            <li key={link.href} className="overflow-hidden border-b border-paper/10">
-              <a
-                href={link.href}
-                onClick={(e) => go(e, link.href, () => setOpen(false))}
-                className="menu-link block py-4 text-[11vw] font-semibold leading-none tracking-[-0.035em]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="menu-foot flex items-center justify-between gap-4">
-          <SocialLinks items={socials} tone="dark" />
-          <a href={cv} download className="flex items-center gap-2 rounded-full bg-signal py-3 pr-4 pl-5 text-sm font-medium text-ink">
-            Resume
-            <LuDownload className="size-4" />
-          </a>
+        <div className="wrap grid min-h-full gap-12 border-t border-white/10 py-12 md:grid-cols-[2fr_1fr] md:py-16">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href} className="flex items-center justify-between md:pr-16">
+                <a
+                  href={link.href}
+                  onClick={(e) => go(e, link.href)}
+                  className="menu-link display block py-1.5 transition-colors hover:text-signal"
+                >
+                  {link.label}
+                </a>
+                <LuPlus className="menu-plus size-6" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+          <div className="menu-info flex flex-col gap-8 md:border-l md:border-white/10 md:pl-16">
+            <p>
+              <span className="mb-1.5 block text-sm text-white/65">Contact phone</span>
+              <a href={profile.phoneHref} className="text-lg font-medium hover:text-signal">{profile.phone}</a>
+            </p>
+            <p>
+              <span className="mb-1.5 block text-sm text-white/65">Contact mail</span>
+              <a href={`mailto:${profile.email}`} className="text-lg font-medium break-all hover:text-signal">{profile.email}</a>
+            </p>
+            <p className="md:mt-auto">
+              <span className="mb-1.5 block text-sm text-white/65">Current status</span>
+              <span className="text-lg font-medium">Available for work</span>
+            </p>
+            <SocialLinks items={socials} />
+          </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

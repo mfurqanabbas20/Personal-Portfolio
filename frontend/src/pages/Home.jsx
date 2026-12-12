@@ -1,27 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { ToastContainer } from 'react-toastify'
 import { initLenis, destroyLenis, ScrollTrigger } from '../lib/motion'
-import Preloader from '../components/Preloader'
 import Navbar from '../components/Navbar'
 import Hero from '../sections/Hero'
-import Marquee from '../sections/Marquee'
+import Stack from '../sections/Stack'
 import About from '../sections/About'
 import Services from '../sections/Services'
-import Experience from '../sections/Experience'
 import Projects from '../sections/Projects'
+import Process from '../sections/Process'
+import WhyMe from '../sections/WhyMe'
+import Showcase from '../sections/Showcase'
+import Experience from '../sections/Experience'
+import Engagement from '../sections/Engagement'
 import Contact from '../sections/Contact'
 import Footer from '../sections/Footer'
 
 const Home = () => {
-  const [ready, setReady] = useState(false)
-
-  // Smooth scroll lives for the lifetime of the page; paused until the preloader finishes
-  useEffect(() => {
+  useLayoutEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
-    const lenis = initLenis()
-    lenis.stop()
+  }, [])
 
+  // Smooth scroll lives for the lifetime of the page
+  useEffect(() => {
+    initLenis()
     // Fonts and late images change layout, so re-measure every ScrollTrigger once they land
     const refresh = () => ScrollTrigger.refresh()
     document.fonts?.ready.then(refresh)
@@ -32,24 +34,20 @@ const Home = () => {
     }
   }, [])
 
-  useEffect(() => {
-    if (!ready) return
-    initLenis().start()
-    ScrollTrigger.refresh()
-  }, [ready])
-
   return (
     <>
-      <Preloader onDone={() => setReady(true)} />
-      <Navbar ready={ready} />
-
-      <main className="relative">
-        <Hero ready={ready} />
-        <Marquee />
+      <Navbar />
+      <main>
+        <Hero />
+        <Stack />
         <About />
         <Services />
-        <Experience />
         <Projects />
+        <Process />
+        <WhyMe />
+        <Showcase />
+        <Experience />
+        <Engagement />
         <Contact />
       </main>
       <Footer />

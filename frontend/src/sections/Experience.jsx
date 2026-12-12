@@ -1,76 +1,67 @@
 import { useRef } from 'react'
-import { LuBriefcaseBusiness, LuCalendar } from 'react-icons/lu'
-import { experience, experienceLead } from '../data/content'
-import { gsap, useGSAP, prefersReducedMotion, revealHeading } from '../lib/motion'
-import { SectionHeader } from '../components/ui'
+import { experience } from '../data/content'
+import { useGSAP, revealWords, revealFades } from '../lib/motion'
+import { Burst, Display, Tag } from '../components/ui'
+
+// One column per bullet point, alternating which half carries the company name
+const columns = experience.flatMap((job) => job.description.map((text) => ({ job, text })))
+
+const Badge = ({ job }) => (
+  <div className="flex items-center gap-3 bg-white p-6">
+    <img src={job.logo} alt="" className="size-11 shrink-0 object-contain" loading="lazy" />
+    <p className="text-sm leading-snug">
+      <span className="block text-[0.95rem] font-bold">{job.name}</span>
+      <span className="text-stone">{job.role}</span>
+    </p>
+  </div>
+)
+
+const Note = ({ job, text }) => (
+  <div className="flex flex-1 flex-col bg-white p-6">
+    <p className="flex items-center justify-between text-sm font-medium text-[#c73b00]">
+      {job.date}
+      <Burst className="size-3.5 text-signal" />
+    </p>
+    <p className="mt-auto pt-16 text-[1.05rem] leading-[1.45] font-medium tracking-[-0.02em]">{text}</p>
+  </div>
+)
 
 const Experience = () => {
   const root = useRef(null)
 
   useGSAP(
     () => {
-      revealHeading(root.current.querySelector('.sec-title'))
-      if (prefersReducedMotion()) return
-
-      // Progress rail that fills as you read through the roles
-      gsap.fromTo(
-        '.exp-rail',
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: '.exp-list', start: 'top 70%', end: 'bottom 70%', scrub: true },
-        },
-      )
-
-      gsap.utils.toArray('.exp-row').forEach((row) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%' } })
-        tl.from(row.querySelector('.exp-rule'), { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.inOut' })
-          .from(row.querySelectorAll('.exp-fade'), { y: 30, opacity: 0, stagger: 0.07, duration: 1.1, ease: 'expo.out' }, 0.3)
-      })
+      revealWords(root.current)
+      revealFades(root.current)
     },
     { scope: root },
   )
 
   return (
-    <section id="experience" ref={root} className="relative py-24 md:py-36">
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <SectionHeader eyebrow="Experience" title="Where I've worked" lead={experienceLead} />
+    <section id="experience" ref={root} className="overflow-hidden py-16 md:py-20">
+      <div className="wrap flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <Tag className="mb-4">Experience</Tag>
+          <Display title="Where I" muted="have worked" className="max-w-[7em]" />
+        </div>
+        <p className="caps fade max-w-[21rem] indent-11 text-base leading-[1.55] text-stone">
+          The teams and products that shaped how I build software today.
+        </p>
+      </div>
 
-        <div className="exp-list relative mt-16 md:mt-24">
-          <div className="absolute top-0 bottom-0 -left-3 hidden w-px bg-ink/10 md:-left-5 md:block">
-            <div className="exp-rail h-full w-full origin-top bg-signal" />
-          </div>
-
-          {experience.map((job) => (
-            <article key={job.name} className="exp-row relative py-10 md:py-12">
-              <div className="exp-rule absolute inset-x-0 top-0 h-px bg-ink/80" />
-              <div className="grid gap-y-6 md:grid-cols-12 md:gap-x-5">
-                <p className="exp-fade label flex items-center gap-2 text-stone md:col-span-3 md:items-start">
-                  <LuCalendar className="size-4 shrink-0 md:mt-0.5" />
-                  {job.date}
-                </p>
-                <div className="md:col-span-4">
-                  <h3 className="exp-fade text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1] tracking-[-0.035em]">
-                    {job.name}
-                  </h3>
-                  <p className="exp-fade mt-3 flex items-center gap-2 text-lg font-medium text-stone">
-                    <LuBriefcaseBusiness className="size-4 shrink-0" />
-                    {job.role}
-                  </p>
-                </div>
-                <ul className="flex flex-col md:col-span-5">
-                  {job.description.map((item) => (
-                    <li key={item} className="exp-fade flex gap-3 border-b border-ink/10 py-3 leading-relaxed text-ink/80 first:pt-0">
-                      <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+      <div className="loop-host fade mt-12">
+        <div className="loop" style={{ '--loop': '60s' }}>
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex" aria-hidden={copy === 1}>
+              {columns.map(({ job, text }, i) => (
+                <li key={text} className="mr-4 flex h-[400px] w-[300px] flex-col gap-3 md:w-[340px]">
+                  {i % 2 === 0 && <Badge job={job} />}
+                  <Note job={job} text={text} />
+                  {i % 2 === 1 && <Badge job={job} />}
+                </li>
+              ))}
+            </ul>
           ))}
-          <div className="h-px w-full bg-ink/80" />
         </div>
       </div>
     </section>

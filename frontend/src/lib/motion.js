@@ -3,13 +3,11 @@
 // animations stay perfectly in sync with the smoothed scroll position.
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-export const EASE = 'expo.out'
 gsap.defaults({ ease: 'power3.out', duration: 1 })
 
 export const prefersReducedMotion = () =>
@@ -49,23 +47,45 @@ export function scrollToTarget(target) {
   else window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-export { gsap, ScrollTrigger, SplitText, useGSAP }
+export { gsap, ScrollTrigger, useGSAP }
 
-// Shared reveal for section headings: lines rise out of a mask on enter.
-export function revealHeading(el) {
-  if (!el || prefersReducedMotion()) return
-  SplitText.create(el, {
-    type: 'lines',
-    linesClass: 'ln',
-    mask: 'lines',
-    autoSplit: true,
-    onSplit: (self) =>
-      gsap.from(self.lines, {
-        yPercent: 105,
-        stagger: 0.1,
-        duration: 1.3,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' },
-      }),
+// Section headings: each word drifts in out of a heavy blur, one after another.
+export function revealWords(scope) {
+  if (!scope || prefersReducedMotion()) return
+  gsap.utils.toArray(scope.querySelectorAll('.display')).forEach((el) => {
+    gsap.from(el.querySelectorAll('.w'), {
+      opacity: 0,
+      x: -14,
+      y: 18,
+      filter: 'blur(14px)',
+      stagger: 0.09,
+      duration: 0.9,
+      ease: 'power2.out',
+      clearProps: 'filter,transform,opacity',
+      scrollTrigger: { trigger: el, start: 'top 92%' },
+    })
+  })
+}
+
+// Quick opacity/rise for supporting copy marked with .fade
+export function revealFades(scope) {
+  if (!scope || prefersReducedMotion()) return
+  gsap.utils.toArray(scope.querySelectorAll('.fade')).forEach((el) => {
+    gsap.from(el, { opacity: 0, y: 18, duration: 0.8, scrollTrigger: { trigger: el, start: 'top 92%' } })
+  })
+}
+
+// Numbers marked with data-count run up from zero when they enter.
+export function countUp(scope) {
+  if (!scope || prefersReducedMotion()) return
+  gsap.utils.toArray(scope.querySelectorAll('[data-count]')).forEach((el) => {
+    const state = { v: 0 }
+    gsap.to(state, {
+      v: Number(el.dataset.count),
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => (el.textContent = Math.round(state.v)),
+      scrollTrigger: { trigger: el, start: 'top 95%' },
+    })
   })
 }

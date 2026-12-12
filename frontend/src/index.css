@@ -1,27 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap');
+/* Schibsted Grotesk draws its capital I with serifs, so that one letter comes from Geist */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&text=I&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #eeece7;    /* page background */
-  --color-bone: #e4e1da;     /* raised paper surface */
-  --color-ink: #0e0e0e;      /* text + dark sections */
-  --color-graphite: #1a1a1a; /* surfaces on dark */
-  --color-stone: #6f6d67;    /* muted text on paper */
-  --color-fog: #a3a19b;      /* muted text on ink */
-  --color-signal: #ff4f1f;   /* accent */
-  --color-live: #1fbf5c;     /* availability dot */
+  --color-paper: #f7f7f7;    /* page background */
+  --color-chip: #e8e8e8;     /* tags, caption bars, inputs */
+  --color-ink: #0b0b0b;      /* text + black cards */
+  --color-coal: #111111;     /* engagement cards */
+  --color-stone: #6b6b6b;    /* second tone of headings, body copy */
+  --color-signal: #ff4d00;   /* accent */
 
-  /* One typeface for the whole site */
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mark: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Lenis recommended styles */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
-
-html { scroll-padding-top: 5rem; }
 
 body {
   background: var(--color-paper);
@@ -29,53 +26,80 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-::selection { background: var(--color-signal); color: var(--color-paper); }
+button, [role='button'] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+::selection { background: var(--color-signal); color: #fff; }
 
 @layer components {
-  /* Small supporting text: eyebrows, captions, meta. Same family, no all-caps. */
-  .label {
-    font-size: 0.875rem;
-    line-height: 1.4;
-    font-weight: 500;
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+
+  /* Section headings: huge, tight, two-tone */
+  .display {
+    font-weight: 600; text-transform: uppercase;
+    font-size: clamp(2.5rem, 5.1vw, 5rem);
+    line-height: 1; letter-spacing: -0.06em; word-spacing: -0.02em;
   }
+  .display .w { display: inline-block; will-change: transform, filter, opacity; }
 
-  /* SplitText masks: pad the clip box so tight tracking / descenders aren't cut */
-  .ch-mask { padding-inline: 0.08em; margin-inline: -0.08em; }
-  .ln-mask { padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .caps { text-transform: uppercase; letter-spacing: -0.03em; font-weight: 500; }
 
-  /* Roll-over text: slides up and a duplicate slides in (on the text or its link/button) */
-  .roll { display: inline-flex; overflow: hidden; position: relative; }
-  .roll > span { display: block; transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1); }
-  .roll > span:last-child { position: absolute; inset: 0; transform: translateY(100%); }
-  .roll:hover > span:first-child, a:hover .roll > span:first-child, button:hover .roll > span:first-child { transform: translateY(-100%); }
-  .roll:hover > span:last-child, a:hover .roll > span:last-child, button:hover .roll > span:last-child { transform: translateY(0); }
-
-  /* Availability ping */
-  @keyframes ping-soft {
-    0% { transform: scale(1); opacity: 0.7; }
-    70%, 100% { transform: scale(2.6); opacity: 0; }
+  /* CTA: pale bar with an orange edge; orange sweeps out of the arrow box on hover */
+  .bar-btn {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem;
+    overflow: hidden; background: var(--color-chip); color: var(--color-ink);
+    border-left: 3px solid var(--color-signal); padding: 6px 6px 6px 12px;
+    font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em;
+    transition: color 0.35s;
   }
-  .dot-ping::after {
-    content: ''; position: absolute; inset: 0; border-radius: 9999px;
-    background: var(--color-live);
-    animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  .bar-btn::before {
+    content: ''; position: absolute; inset: 0; background: var(--color-signal);
+    transform: scaleX(0); transform-origin: right; transition: transform 0.55s cubic-bezier(0.65, 0, 0.15, 1);
   }
+  .bar-btn > * { position: relative; }
+  .bar-btn .box {
+    display: grid; place-items: center; width: 28px; height: 28px;
+    background: var(--color-signal); color: #fff; transition: background-color 0.35s, color 0.35s;
+  }
+  .bar-btn:hover, .bar-btn:focus-visible { color: #fff; }
+  .bar-btn:hover::before, .bar-btn:focus-visible::before { transform: scaleX(1); }
+  .bar-btn:hover .box, .bar-btn:focus-visible .box { background: #fff; color: var(--color-signal); }
 
-  /* Form fields on the dark contact section */
   .field {
-    width: 100%; background: rgb(238 236 231 / 0.04);
-    border: 1px solid rgb(238 236 231 / 0.14); border-radius: 0.75rem;
-    padding: 0.85rem 1rem; font-size: 1rem; color: var(--color-paper); outline: none;
-    transition: border-color 0.3s, background-color 0.3s;
+    width: 100%; background: #f3f3f3; border: 1px solid transparent;
+    padding: 0.8rem 0.75rem; font-size: 0.9rem; color: var(--color-ink); outline: none;
+    transition: border-color 0.25s;
   }
-  .field::placeholder { color: rgb(238 236 231 / 0.35); }
-  .field:focus { border-color: var(--color-signal); background: rgb(238 236 231 / 0.07); }
-  .field option { background: var(--color-ink); color: var(--color-paper); }
+  .field::placeholder { color: #767676; }
+  .field:focus { border-color: var(--color-signal); }
+
+  .block-btn {
+    width: 100%; background: var(--color-ink); color: #fff; padding: 0.85rem 1rem; text-align: center;
+    font-size: 0.95rem; font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em;
+    transition: background-color 0.35s;
+  }
+  .block-btn:hover { background: var(--color-signal); }
+  .block-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Seamless loops: the track holds two copies and travels exactly one */
+  .loop { display: flex; width: max-content; animation: loop var(--loop, 30s) linear infinite; }
+  .loop-host:hover .loop { animation-play-state: paused; }
+  @keyframes loop { to { transform: translate3d(-50%, 0, 0); } }
+
+  /* Photos pushed into the orange palette */
+  .warm { background: linear-gradient(160deg, #ffab3d, #f26a12 55%, #b3300a); overflow: hidden; }
+  .warm img { filter: grayscale(1) contrast(1.15) brightness(1.1); mix-blend-mode: multiply; }
+
+  .project-dialog { margin: auto; }
+  .project-dialog::backdrop { background: rgb(11 11 11 / 0.8); }
+  .project-dialog[open] { animation: rise 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-ping::after { animation: none; }
+  .loop { animation: none; }
+  .project-dialog[open] { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
