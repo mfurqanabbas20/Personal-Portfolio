@@ -2,7 +2,7 @@
 const Cover = ({ project }) => (
   <img
     src={project.image}
-    alt=""
+    alt={`${project.title}, a ${project.category} project by Furqan Abbas`}
     loading="lazy"
     className="h-full w-full object-cover object-top transition-transform duration-1000 group-hover:scale-105"
   />

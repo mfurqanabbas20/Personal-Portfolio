@@ -81,7 +81,7 @@ const Hero = () => {
       <div className="absolute inset-x-0 bottom-0 flex h-[80%] justify-center md:h-[92%]">
         <img
           src={portrait}
-          alt={profile.name}
+          alt={`${profile.name}, ${profile.role}`}
           width="1200"
           height="1327"
           fetchPriority="high"
@@ -120,18 +120,16 @@ const Hero = () => {
           <div className="absolute inset-x-0 bottom-5 flex flex-col gap-4 md:bottom-7 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="hero-word text-xl font-semibold tracking-[-0.04em]">©{new Date().getFullYear()}</p>
-              <h1 className="text-[clamp(4.5rem,11.4vw,10.5rem)] leading-[0.82] font-extrabold tracking-[-0.055em] uppercase md:-ml-1">
-                <span className="sr-only">
-                  {profile.name}, {profile.role}
-                </span>
-                <span aria-hidden="true" className="block whitespace-nowrap">
-                  {[...profile.first].map((c, i) => (
-                    <span key={i} className="hero-letter inline-block">
-                      {c}
-                    </span>
-                  ))}
-                </span>
+              <h1 className="sr-only">
+                {profile.name}, full-stack {profile.role} in {profile.city}
               </h1>
+              <p aria-hidden="true" className="text-[clamp(4.5rem,11.4vw,10.5rem)] leading-[0.82] font-extrabold tracking-[-0.055em] uppercase md:-ml-1 whitespace-nowrap">
+                {[...profile.first].map((c, i) => (
+                  <span key={i} className="hero-letter inline-block">
+                    {c}
+                  </span>
+                ))}
+              </p>
             </div>
 
             <a

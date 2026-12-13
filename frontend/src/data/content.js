@@ -1,5 +1,6 @@
 // Single source of truth for every piece of copy on the site.
 import makhdoomak from '../assets/projects/makhdoomak.webp'
+import makhdoomakSite from '../assets/projects/makhdoomak-site.webp'
 import makhdoomakWide from '../assets/projects/makhdoomak-wide.webp'
 import fisar from '../assets/projects/fisar.webp'
 import fisarWide from '../assets/projects/fisar-wide.webp'
@@ -7,7 +8,6 @@ import linkbridge from '../assets/projects/linkbridge.webp'
 import linkbridgeWide from '../assets/projects/linkbridge-wide.webp'
 import foodCard from '../assets/projects/food-card.webp'
 import food from '../assets/projects/food.webp'
-import foodMenu from '../assets/projects/food-menu.webp'
 import stack360Logo from '../assets/companies/stack360.svg'
 import kryptomindLogo from '../assets/companies/kryptomind.svg'
 
@@ -36,6 +36,8 @@ export const profile = {
   first: 'Furqan',
   last: 'Abbas',
   role: 'Software Engineer',
+  city: 'Lahore',
+  university: 'University of Gujrat',
   email: 'mfurqanabbas20@gmail.com',
   phone: '+92 311 7879393',
   phoneHref: 'tel:+923117879393',
@@ -54,7 +56,7 @@ export const navLinks = [
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/mfurqanabbas20' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-furqan-abbas-870125233' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-furqan-abbas/' },
   { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~017100bad51363e86d' },
   { label: 'Facebook', href: 'https://www.facebook.com/malikmuhammadfurqan.abbas' },
 ]
@@ -64,7 +66,7 @@ export const hero = { tagline: 'I build scalable web applications that are fast,
 export const about = {
   title: 'My impact through',
   muted: 'clean code',
-  lead: "Hi, I'm Furqan, a full-stack engineer passionate about crafting scalable digital products.",
+  lead: "I'm Muhammad Furqan Abbas, a full-stack software engineer in Lahore, Pakistan, building reliable digital products that scale.",
 }
 
 export const stats = [
@@ -111,22 +113,22 @@ export const services = [
     text: 'Responsive, pixel-perfect interfaces that work on every screen.',
     tags: ['React & Next.js', 'Tailwind CSS Systems', 'Reusable Components', 'Mobile-first Layouts', 'Micro-interactions'],
     slides: [
-      { image: linkbridgeWide, url: 'linkbridgeweb.vercel.app' },
+      { image: fisarWide, url: 'fisar.co.uk' },
       { art: 'responsive' },
-      { image: foodMenu, url: 'food-delivery-shop' },
+      { image: makhdoomakSite, url: 'makhdoomak.com' },
     ],
   },
   {
     title: 'Backend & API',
     text: 'Secure, scalable REST APIs with clean, modular business logic.',
-    tags: ['Node.js & Express', 'NestJS Services', 'Authentication', 'Payments & Email', 'AI Integrations'],
-    slides: [{ art: 'request' }, { art: 'services' }, { art: 'endpoint' }],
+    tags: ['Node.js & Express', 'NestJS & Django', 'Authentication', 'Payments & Email', 'AI Integrations'],
+    slides: [{ art: 'request' }, { art: 'nest' }, { art: 'django' }, { art: 'services' }],
   },
   {
     title: 'Full-stack apps',
     text: 'End-to-end products, from database schema to production deployment.',
     tags: ['MERN Applications', 'Multi-tenant SaaS', 'Real-time Features', 'Dashboards', 'Admin Panels'],
-    slides: [{ art: 'layers' }, { image: food, url: 'food-delivery-shop' }, { image: fisarWide, url: 'fisar.co.uk' }],
+    slides: [{ art: 'layers' }, { image: food, url: 'food-delivery-shop' }, { image: linkbridgeWide, url: 'linkbridgeweb.vercel.app' }],
   },
   {
     title: 'Databases & DevOps',
@@ -178,9 +180,39 @@ export const engagement = {
   },
 }
 
+// Shown in the FAQ section and reused for search engines and AI assistants (data/seo.js).
+// Written in the third person with full names so each answer makes sense when quoted alone.
+export const faqs = [
+  {
+    q: 'Who is Muhammad Furqan Abbas?',
+    a: 'Muhammad Furqan Abbas, also known as Furqan Abbas, is a full-stack software engineer based in Lahore, Pakistan. Furqan works as an Associate Software Engineer at Stack360 and holds a BS in Software Engineering from the University of Gujrat.',
+  },
+  {
+    q: 'What does Furqan Abbas build?',
+    a: 'Furqan builds complete web applications: responsive frontends, secure REST APIs, databases and the deployment behind them. That includes multi-tenant SaaS platforms, marketplaces, e-commerce stores and AI-powered products.',
+  },
+  {
+    q: 'Which technologies does Furqan work with?',
+    a: 'React, Next.js, TypeScript and Tailwind CSS on the frontend; Node.js, Express, NestJS, Python and Django on the backend; MongoDB, PostgreSQL and SQL Server for data; Docker and AWS for deployment. Furqan also builds mobile apps with React Native and Expo.',
+  },
+  {
+    q: 'What projects has Furqan Abbas worked on?',
+    a: 'FiSAR, a SaaS platform that helps UK organisations handle GDPR subject access requests; Makhdoomak, a bilingual home services marketplace for Saudi Arabia; LinkBridge, an AI-powered platform connecting students with industry professionals; and a full-stack food delivery store.',
+  },
+  {
+    q: 'How does pricing work?',
+    a: 'You can choose a fixed-scope project or ongoing monthly development. Scope, timeline and price are agreed before any work begins.',
+  },
+  {
+    q: 'How can I hire Furqan Abbas?',
+    a: 'Send a message through the contact form on this page, or get in touch by email, Upwork or LinkedIn. Furqan usually replies within a day.',
+  },
+]
+
 export const experience = [
   {
     name: 'Stack360',
+    url: 'https://stack360.co',
     logo: stack360Logo,
     role: 'Associate Software Engineer',
     date: 'July 2025 — Present',
@@ -193,6 +225,7 @@ export const experience = [
   },
   {
     name: 'Kryptomind',
+    url: 'https://kryptomind.com',
     logo: kryptomindLogo,
     role: 'Frontend Developer Intern',
     date: 'Jun 2025 — July 2025',

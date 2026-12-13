@@ -12,6 +12,7 @@ import WhyMe from '../sections/WhyMe'
 import Showcase from '../sections/Showcase'
 import Experience from '../sections/Experience'
 import Engagement from '../sections/Engagement'
+import Faq from '../sections/Faq'
 import Contact from '../sections/Contact'
 import Footer from '../sections/Footer'
 
@@ -48,6 +49,7 @@ const Home = () => {
         <Showcase />
         <Experience />
         <Engagement />
+        <Faq />
         <Contact />
       </main>
       <Footer />

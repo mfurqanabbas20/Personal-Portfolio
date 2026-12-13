@@ -44,7 +44,7 @@ const Code = ({ lines, className = '' }) => (
   <pre className={`px-[3.5cqw] py-[3cqw] font-mono text-[3cqw] leading-[1.65] ${className}`}>
     {lines.map((line, i) => (
       <span key={i} className="block">
-        {line.split(/('[^']*'|"[^"]*"|\b(?:async|await|const|return|new)\b|@\w+)/).map((part, k) => (
+        {line.split(/('[^']*'|"[^"]*"|\b(?:async|await|const|return|new|class|def|self)\b|@\w+)/).map((part, k) => (
           <span key={k} className={/^['"]/.test(part) ? 'text-[#ffc08f]' : k % 2 ? 'text-[#ff7a3d]' : ''}>
             {part}
           </span>
@@ -114,7 +114,7 @@ const ApiServices = () => (
   </Center>
 )
 
-const Endpoint = () => (
+const NestExample = () => (
   <Center>
     <Panel className="w-full" title="bookings.controller.ts">
       <Code
@@ -134,9 +134,27 @@ const Endpoint = () => (
   </Center>
 )
 
+const DjangoExample = () => (
+  <Center>
+    <Panel className="w-full" title="requests/views.py">
+      <Code
+        lines={[
+          'class RequestViewSet(ModelViewSet):',
+          '    queryset = Request.objects.all()',
+          '    permission_classes = [IsAuthenticated]',
+          '',
+          '    def perform_create(self, serializer):',
+          '        sar = serializer.save()',
+          '        collect_data.delay(sar.id)',
+        ]}
+      />
+    </Panel>
+  </Center>
+)
+
 const layers = [
   { icon: react, name: 'Interface', text: 'React, Next.js' },
-  { icon: node, name: 'API', text: 'Node, Express, NestJS' },
+  { icon: node, name: 'API', text: 'Node, NestJS, Django' },
   { icon: mongodb, name: 'Data', text: 'MongoDB, PostgreSQL' },
 ]
 
@@ -232,7 +250,8 @@ const art = {
   responsive: Responsive,
   request: Request,
   services: ApiServices,
-  endpoint: Endpoint,
+  nest: NestExample,
+  django: DjangoExample,
   layers: Layers,
   schema: Schema,
   pipeline: Pipeline,

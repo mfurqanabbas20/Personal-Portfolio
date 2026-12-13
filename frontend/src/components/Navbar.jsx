@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LuPlus } from 'react-icons/lu'
 import logo from '../assets/logo-footer.png'
 import { navLinks, profile, socials } from '../data/content'
-import { gsap, ScrollTrigger, useGSAP, getLenis, scrollToTarget, prefersReducedMotion } from '../lib/motion'
+import { gsap, ScrollTrigger, useGSAP, getLenis, scrollToTarget, prefersReducedMotion, endIntro } from '../lib/motion'
 import { SocialLinks } from './ui'
 
 const Navbar = () => {
@@ -16,6 +16,7 @@ const Navbar = () => {
 
   useGSAP(
     () => {
+      endIntro()
       if (!prefersReducedMotion()) gsap.from('.nav-item', { opacity: 0, y: -16, stagger: 0.05, duration: 0.7, delay: 1.1 })
 
       // Slides away on the way down, returns on an orange bar on the way up

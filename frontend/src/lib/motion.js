@@ -13,6 +13,10 @@ gsap.defaults({ ease: 'power3.out', duration: 1 })
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// The prerendered hero stays hidden until its intro is about to run. Call this first:
+// GSAP's from() reads the current opacity as the value to animate to.
+export const endIntro = () => document.documentElement.classList.remove('intro')
+
 let lenis = null
 let tick = null
 
