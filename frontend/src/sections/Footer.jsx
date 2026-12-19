@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { LuArrowUpRight, LuFileText } from 'react-icons/lu'
-import cv from '../assets/CV_Furqan.pdf'
+import cv from '../assets/Muhammad_Furqan_Abbas_CV.pdf'
 import { navLinks, profile, socials } from '../data/content'
 import { gsap, useGSAP, prefersReducedMotion, revealFades, scrollToTarget } from '../lib/motion'
 
@@ -32,11 +32,12 @@ const Footer = () => {
           </div>
 
           <div className="fade bg-white p-6">
-            <h2 className="text-xl font-semibold tracking-[-0.03em]">Résumé</h2>
-            <p className="field mt-3 flex items-center justify-between text-stone">
-              CV_Furqan.pdf <LuFileText className="size-4" aria-hidden="true" />
+            <h2 className="text-xl font-semibold tracking-[-0.03em]">Resume</h2>
+            <p className="mt-2 text-sm text-stone">My experience, projects and skills.</p>
+            <p className="field mt-4 flex items-center justify-between gap-3 text-stone">
+              <span className="truncate">Muhammad_Furqan_Abbas_CV.pdf</span> <LuFileText className="size-4 shrink-0" aria-hidden="true" />
             </p>
-            <a href={cv} download className="block-btn mt-4 block">
+            <a href={cv} download="Muhammad_Furqan_Abbas_CV.pdf" className="block-btn mt-4 block">
               Download CV
             </a>
           </div>

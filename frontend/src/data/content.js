@@ -49,7 +49,7 @@ export const profile = {
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
+  { label: 'Expertise', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -57,7 +57,6 @@ export const navLinks = [
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/mfurqanabbas20' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-furqan-abbas/' },
-  { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~017100bad51363e86d' },
   { label: 'Facebook', href: 'https://www.facebook.com/malikmuhammadfurqan.abbas' },
 ]
 
@@ -154,32 +153,6 @@ export const why = {
   fast: { label: 'Fast & reliable', text: 'Clear communication throughout. I usually reply within a day.' },
 }
 
-// TODO: if you want public prices, replace `price` (e.g. '$500') for each option.
-export const engagement = {
-  'Project based': {
-    name: 'Complete web application',
-    price: "Let's talk",
-    unit: '/Project',
-    rows: [
-      ['Timeline', 'Agreed upfront'],
-      ['Scope', 'Fixed'],
-      ['Handover', 'Git repository'],
-    ],
-    features: ['Frontend and backend', 'Database design', 'API integrations', 'Responsive UI', 'Deployment', 'Documentation'],
-  },
-  Monthly: {
-    name: 'Ongoing development',
-    price: "Let's talk",
-    unit: '/Month',
-    rows: [
-      ['Timeline', 'Rolling'],
-      ['Scope', 'Flexible'],
-      ['Handover', 'Git repository'],
-    ],
-    features: ['Feature development', 'Bug fixes', 'Performance tuning', 'Code reviews', 'DevOps support', 'Regular updates'],
-  },
-}
-
 // Shown in the FAQ section and reused for search engines and AI assistants (data/seo.js).
 // Written in the third person with full names so each answer makes sense when quoted alone.
 export const faqs = [
@@ -200,12 +173,12 @@ export const faqs = [
     a: 'FiSAR, a SaaS platform that helps UK organisations handle GDPR subject access requests; Makhdoomak, a bilingual home services marketplace for Saudi Arabia; LinkBridge, an AI-powered platform connecting students with industry professionals; and a full-stack food delivery store.',
   },
   {
-    q: 'How does pricing work?',
-    a: 'You can choose a fixed-scope project or ongoing monthly development. Scope, timeline and price are agreed before any work begins.',
+    q: 'Is Furqan Abbas open to new roles?',
+    a: 'Yes. Furqan is open to full-time software engineering roles, especially full-stack, frontend or backend positions working with React, Next.js, Node.js or Django.',
   },
   {
-    q: 'How can I hire Furqan Abbas?',
-    a: 'Send a message through the contact form on this page, or get in touch by email, Upwork or LinkedIn. Furqan usually replies within a day.',
+    q: 'How can I contact Furqan Abbas?',
+    a: 'Send a message through the contact form on this page, or get in touch by email or LinkedIn. You can also download his CV from the bottom of the page. Furqan usually replies within a day.',
   },
 ]
 
@@ -217,10 +190,12 @@ export const experience = [
     role: 'Associate Software Engineer',
     date: 'July 2025 — Present',
     description: [
-      'Working on SaaS-based multi-tenant applications with focus on scalability and performance.',
-      'Developing and maintaining frontend using Next.js and Tailwind CSS.',
-      'Collaborating with cross-functional teams to deliver secure and modular solutions.',
-      'Leveraging Docker for efficient deployment and Git for collaborative version control.',
+      'Building multi-tenant SaaS products using Next.js, TypeScript and Django REST Framework.',
+      'Integrated Polar subscription billing: bundle and per-seat plans, adding or removing seats, upgrades and downgrades.',
+      'Designed per-tenant database isolation with storage quotas, and built MFA, Google SSO, role-based access and a Google Workspace connector.',
+      'Integrated AI redaction for audio, video and images, with face detection and manual review.',
+      'Improved performance with dedicated Celery queues, batched jobs and S3 presigned-URL uploads.',
+      'Set up CI/CD pipelines with Docker and GitHub Actions for staging and production releases.',
     ],
   },
   {
@@ -250,9 +225,10 @@ export const projects = [
       'Cross-platform React Native / Expo app with full English and Arabic right-to-left support',
       'End-to-end booking with Moyasar card payments (3-D Secure), wallet or cash, promo codes and VAT-itemized pricing',
       'Open-pool job matching: requests go to approved providers and the first to accept wins',
+      'Real-time GPS tracking of providers with WebSockets and Redis pub/sub',
       'NestJS + PostgreSQL API with role-based access and private S3 storage via signed URLs',
     ],
-    stack: ['React Native', 'Expo', 'TypeScript', 'NestJS', 'PostgreSQL', 'AWS S3', 'Moyasar'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets', 'AWS', 'Moyasar'],
     live: 'https://www.makhdoomak.com',
   },
   {

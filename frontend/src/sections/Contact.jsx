@@ -96,15 +96,15 @@ const Contact = () => {
           </form>
 
           <div className="order-1 md:order-2">
-            <Tag className="mb-5">Start a project</Tag>
-            <Display title="Let's build together" className="max-w-[6.4em]" />
+            <Tag className="mb-5">Get in touch</Tag>
+            <Display title="Let's work together" className="max-w-[6.4em]" />
             <div className="fade mt-12 md:mt-24">
               <svg viewBox="0 0 24 24" className="size-7 text-signal" aria-hidden="true">
                 <path fill="currentColor" d="M12 0c1 7.500 4.500 11 12 12-7.500 1-11 4.500-12 12C11 16.500 7.500 13 0 12 7.500 11 11 7.500 12 0Z" />
               </svg>
-              <h3 className="caps mt-5 text-lg">Results-driven solutions</h3>
+              <h3 className="caps mt-5 text-lg">Open to new roles</h3>
               <p className="mt-2.5 max-w-xs text-[0.95rem] leading-relaxed text-white/85">
-                Got a project in mind? Let's turn it into something impactful. I usually reply within a day.
+                Hiring for a software engineering role? Send me a message and I'll get back to you within a day.
               </p>
             </div>
           </div>

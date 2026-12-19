@@ -59,9 +59,9 @@ const Services = () => {
     <section id="services" ref={root} className="wrap py-16 md:py-20">
       <div className="grid gap-6 md:grid-cols-[21%_1fr]">
         <div>
-          <Tag>My services</Tag>
+          <Tag>What I do</Tag>
         </div>
-        <Display title="Powerful web" muted="services for your product" className="max-w-[8.4em]" />
+        <Display title="Building the web" muted="from front to back" className="max-w-[8.4em]" />
       </div>
 
       <ul className="mt-16 md:mt-24">

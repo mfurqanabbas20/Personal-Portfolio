@@ -45,7 +45,7 @@ const WhyMe = () => {
     <section ref={root} className="wrap overflow-x-clip py-20 md:py-28">
       <div className="grid gap-6 md:grid-cols-[21%_1fr]">
         <div>
-          <Tag>Why choose me</Tag>
+          <Tag>Why work with me</Tag>
         </div>
         <Display title="Focused on code" muted="that delivers results" className="max-w-[9em]" />
       </div>

@@ -1,4 +1,4 @@
-import { FaFacebookF, FaGithub, FaLinkedinIn, FaUpwork } from 'react-icons/fa6'
+import { FaFacebookF, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 import { LuArrowUpRight } from 'react-icons/lu'
 
 // Eight-ray burst used as the bullet mark throughout
@@ -41,7 +41,7 @@ export const BarButton = ({ children, className = '', ...props }) => (
   </a>
 )
 
-const socialIcons = { GitHub: FaGithub, LinkedIn: FaLinkedinIn, Upwork: FaUpwork, Facebook: FaFacebookF }
+const socialIcons = { GitHub: FaGithub, LinkedIn: FaLinkedinIn, Facebook: FaFacebookF }
 
 export const SocialLinks = ({ items, className = '' }) => (
   <ul className={`flex items-center gap-2 ${className}`}>

@@ -144,7 +144,7 @@ const Navbar = () => {
             </p>
             <p className="md:mt-auto">
               <span className="mb-1.5 block text-sm text-white/65">Current status</span>
-              <span className="text-lg font-medium">Available for work</span>
+              <span className="text-lg font-medium">Open to full-time roles</span>
             </p>
             <SocialLinks items={socials} />
           </div>

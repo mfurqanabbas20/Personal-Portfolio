@@ -89,7 +89,7 @@ export const llmsTxt = () => `# ${profile.name}
 
 Website and contact form: ${SITE_URL}/
 
-## Services
+## Expertise
 ${services.map((s) => `- ${s.title}: ${s.text}`).join('\n')}
 
 ## Experience
